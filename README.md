@@ -18,7 +18,7 @@ To show these in a working system rather than describe them:
   against the passages it came from and flags unsupported claims. The judge is trusted only
   because its verdicts agreed with my own blind labels (10 of 10 on the latest sample), and that
   human review loop is repeatable with `make label`.
-- **Attacks tested before launch** *(planned next)*. An adversarial suite of jailbreaks,
+- **Attacks tested before launch** *(designed, not built)*. An adversarial suite of jailbreaks,
   system-prompt extraction, prompt injection hidden in documents, tool abuse and private-document
   leaks, each with canary strings and an expected safe outcome.
 - **AI-assisted delivery under human review.** Built with an AI coding agent, test-first, with
@@ -110,15 +110,25 @@ measured on AWS.
 
 ## Status
 
-**Paused on 2026-11-16 while the website that will host it launches**
-([design §15](docs/design.md#15-running-as-a-feature-of-cferrantedev)). It's built and evaluated
-locally but not deployed yet. Next is the adversarial test suite, then a private deploy on AWS.
+**Parked on 2026-12-11.** No further work is planned. It does what it set out to do: a working
+assistant, built test-first, measured and evaluated locally, with every decision recorded.
+What's left is delivery and hardening, listed below. It runs only on your own machine; see
+[Try it locally](#try-it-locally).
+
+What's missing:
+
+- **Not deployed.** There's no hosted version to try. Phases 7–10 (AWS, sign-in, data,
+  launch) aren't built.
+- **No attack tests.** The adversarial suite (step 6.4) isn't built. The safety design is
+  checked by its own tests, not yet by attacks.
+- **A small judge check.** The judge's agreement with human labels was measured on 10 answers.
+  A larger labelled set would make that number firmer.
 
 | Milestone | Proves | Status |
 |---|---|---|
 | **M1 Risks retired** | cgo on Lambda, Go SSE streaming, CloudFront passthrough, Groq speed | ✅ 2026-11-01 |
 | **M2 Local end-to-end** | Full chat with thought stream and action cards on my laptop | ✅ 2026-11-02 |
-| **M3 Safe and smart** | Real models, judge, golden + adversarial evals passing | In progress: 6.0–6.3 done, 6.4 (adversarial) next |
+| **M3 Safe and smart** | Real models, judge, golden + adversarial evals passing | Partly: 6.0–6.3 done, 6.4 (adversarial) not built |
 | **M4 Private deploy** | Running on AWS, reachable only by me | Not started (Phase 7) |
 | **M5 Public launch** | Invite-only features, logging, privacy, measured benchmarks | Not started (Phases 8–10) |
 
